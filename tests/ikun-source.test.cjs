@@ -68,7 +68,7 @@ function transport(respond) {
       open(config) {
         opened.push(true);
         assert.deepEqual(Object.keys(config).sort(), ['baseUrl', 'deviceId', 'keyVer', 'proofSecret', 'serverPublicKey']);
-        assert.equal(Number.isSafeInteger(config.keyVer), true);
+        assert.equal(config.keyVer, 3);
         assert.equal(/^[a-f0-9]{64}$/i.test(config.serverPublicKey), true);
         assert.equal(/^[a-f0-9]{64}$/i.test(config.proofSecret), true);
         assert.equal(Object.hasOwn(config, 'platform'), false);
